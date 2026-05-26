@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="style1.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <title>Login</title>
+  <style>
+    .loginbg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    }
+
+    .loginbg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    }
+    body.login {
+    font-family: "cormorant", serif;
+    margin: 0;
+    padding: 0;
+    }
+  .login-main {
+    width: 250px;
+    margin: 70px 40px;
+    padding: 60px;
+    background-color: yellowgreen;
+    border-radius: 10px;
+    text-align: center;
+    }
+  .login-main h1 {
+    color: darkgreen;
+    margin-bottom: 20px;
+  }
+  .login-main input {
+    width: 90%;
+    padding: 8px;
+    margin: 10px 0;
+    color: black;
+    border: 1px solid gray;
+    border-radius: 5px;
+  }
+  .login-btn {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cancel-btn {
+    background-color: white;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .login-btn:hover{
+    background-color: darkgreen;
+    transition:0.7s;;
+  }
+  .cancel-btn:hover{
+    background-color: lightgray;
+    transition: 0.7s;
+  }
+  </style>
+  <script>
+    function validate(){
+      var u=document.getElementById("uname").value;
+      var p=document.getElementById("pass").value;
+      var name=/^[a-zA-Z][a-zA-Z0-9]{7,}$/; 
+      var pass=/^[a-zA-Z0-9]{3,}$/;        
+      if(!name.test(u)){ alert("Invalid Username! (Must contain at least 8 characters)"); return false;}
+      if(!pass.test(p)){ alert("Invalid Password! (Must contain at least 3 characters)"); return false;}
+      if(u=="wildlife123" && p=="tiger123"){return true;}
+      else{ alert("Wrong Username or Password"); return false;}
+    }
+  </script>
+</head>
+<body class="login">
+    <div class="loginbg">
+        <video autoplay loop muted playsinline> 
+        <source src="loginbg.mp4" type="video/mp4">
+    </video>
+    </div>
+  <form class="login-main" onsubmit="return validate()" action="homepage.html">
+    <h1>Wonders of Wildlife-Login</h1>
+    Enter Username:  <input type="text" id="uname" placeholder="Enter Username" required>
+    Enter Password:  <input type="password" id="pass" placeholder="Enter Password" required>
+    <button type="submit" class="login-btn">Login</button>
+    <button type="reset" class="cancel-btn">Cancel</button><br>
+    Don't have an account? <a href="signup.html">Sign Up</a>
+  </form>
+</body>
+</html>
